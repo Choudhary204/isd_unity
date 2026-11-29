@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     public int Score { get; private set; }
     public int HighScore { get; private set; }
     public int Lives { get; private set; }
+    public int CurrentCombo { get; private set; }
     public bool IsGameOver { get; private set; }
 
     private void Awake()
@@ -39,6 +40,7 @@ public class GameManager : MonoBehaviour
     {
         Score = 0;
         Lives = startingLives;
+        CurrentCombo = 0;
         IsGameOver = false;
         HighScore = PlayerPrefs.GetInt(HighScoreKey, 0);
 
@@ -65,7 +67,10 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver) return;
 
-        Score += pointsPerCoin;
+        CurrentCombo++;
+        int comboBonus = (CurrentCombo > 1) ? (pointsPerCoin * (CurrentCombo - 1) / 2) : 0;
+        Score += pointsPerCoin + comboBonus;
+
         if (Score > HighScore)
         {
             HighScore = Score;
@@ -79,6 +84,7 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver) return;
 
+        CurrentCombo = 0;
         Lives = Mathf.Max(0, Lives - 1);
         UpdateUI();
 
@@ -99,7 +105,7 @@ public class GameManager : MonoBehaviour
 
         if (finalScoreText != null)
         {
-            finalScoreText.text = $"Final Score: {Score}\nHigh Score: {HighScore}";
+            finalScoreText.text = $"Final Score: {Score}\nHigh Score: {HighScore}\n\n[Press Space or Click to Retry]";
         }
     }
 
@@ -110,8 +116,27 @@ public class GameManager : MonoBehaviour
 
     private void UpdateUI()
     {
-        if (scoreText != null) scoreText.text = $"Score: {Score}";
-        if (highScoreText != null) highScoreText.text = $"Best: {HighScore}";
-        if (livesText != null) livesText.text = $"Lives: {Lives}";
+        if (scoreText != null)
+        {
+            if (CurrentCombo > 1)
+            {
+                scoreText.text = $"Score: {Score}  <color=#00F0FF>[x{CurrentCombo} Combo!]</color>";
+            }
+            else
+            {
+                scoreText.text = $"Score: {Score}";
+            }
+        }
+
+        if (highScoreText != null)
+        {
+            highScoreText.text = $"Best: {HighScore}";
+        }
+
+        if (livesText != null)
+        {
+            string hearts = (Lives > 0) ? new string('♥', Lives) : "—";
+            livesText.text = $"Lives: {hearts} ({Lives})";
+        }
     }
 }

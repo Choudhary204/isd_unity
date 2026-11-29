@@ -45,7 +45,7 @@ public static class CoinCatcherSetup
         Camera cam = Camera.main;
         if (cam != null)
         {
-            cam.backgroundColor = new Color(0.11f, 0.16f, 0.28f, 1f);
+            cam.backgroundColor = new Color(0.09f, 0.07f, 0.17f, 1f);
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.orthographic = true;
             cam.orthographicSize = 5f;
@@ -89,45 +89,45 @@ public static class CoinCatcherSetup
         canvasObj.AddComponent<GraphicRaycaster>();
 
         Text scoreText = CreateHudText("ScoreText", canvasObj.transform, uiFont, "Score: 0",
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -20f), TextAnchor.UpperLeft, 30, Color.white);
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -20f), TextAnchor.UpperLeft, 30, new Color(0.2f, 0.9f, 1f));
 
         Text highScoreText = CreateHudText("HighScoreText", canvasObj.transform, uiFont, "Best: 0",
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -60f), TextAnchor.UpperLeft, 22, new Color(1f, 0.85f, 0.3f));
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -60f), TextAnchor.UpperLeft, 22, new Color(1f, 0.82f, 0.3f));
 
-        Text livesText = CreateHudText("LivesText", canvasObj.transform, uiFont, "Lives: 3",
-            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -20f), TextAnchor.UpperRight, 30, new Color(1f, 0.45f, 0.45f));
+        Text livesText = CreateHudText("LivesText", canvasObj.transform, uiFont, "Lives: ♥♥♥ (3)",
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -20f), TextAnchor.UpperRight, 30, new Color(1f, 0.38f, 0.52f));
 
         // Subtle controls hint at bottom
-        CreateHudText("ControlsHint", canvasObj.transform, uiFont, "Move: A / D or Left / Right Arrows",
-            new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 14f), TextAnchor.LowerCenter, 18, new Color(1f, 1f, 1f, 0.55f));
+        CreateHudText("ControlsHint", canvasObj.transform, uiFont, "Move: [A] / [D] or [Left] / [Right]  •  Catch Energy Orbs, Avoid Hazard Mines",
+            new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 14f), TextAnchor.LowerCenter, 17, new Color(0.72f, 0.8f, 0.95f, 0.7f));
 
         // Game Over Panel
         GameObject panelObj = new GameObject("GameOverPanel");
         panelObj.transform.SetParent(canvasObj.transform, false);
         Image panelImg = panelObj.AddComponent<Image>();
-        panelImg.color = new Color(0.05f, 0.08f, 0.15f, 0.9f);
+        panelImg.color = new Color(0.06f, 0.05f, 0.13f, 0.95f);
         RectTransform panelRt = panelObj.GetComponent<RectTransform>();
         panelRt.anchorMin = new Vector2(0.5f, 0.5f);
         panelRt.anchorMax = new Vector2(0.5f, 0.5f);
-        panelRt.sizeDelta = new Vector2(420f, 280f);
+        panelRt.sizeDelta = new Vector2(440f, 290f);
         panelRt.anchoredPosition = Vector2.zero;
 
-        CreatePanelText("GameOverTitle", panelObj.transform, uiFont, "GAME OVER", new Vector2(0f, 80f), 40, new Color(1f, 0.35f, 0.35f));
-        Text finalScoreText = CreatePanelText("FinalScoreText", panelObj.transform, uiFont, "Final Score: 0\nHigh Score: 0", new Vector2(0f, 10f), 24, Color.white);
+        CreatePanelText("GameOverTitle", panelObj.transform, uiFont, "GAME OVER", new Vector2(0f, 82f), 42, new Color(1f, 0.3f, 0.45f));
+        Text finalScoreText = CreatePanelText("FinalScoreText", panelObj.transform, uiFont, "Final Score: 0\nHigh Score: 0", new Vector2(0f, 10f), 22, Color.white);
 
         // Restart Button
         GameObject btnObj = new GameObject("RestartButton");
         btnObj.transform.SetParent(panelObj.transform, false);
         Image btnImg = btnObj.AddComponent<Image>();
-        btnImg.color = new Color(0.2f, 0.65f, 0.35f, 1f);
+        btnImg.color = new Color(0.1f, 0.72f, 0.88f, 1f);
         Button restartBtn = btnObj.AddComponent<Button>();
         RectTransform btnRt = btnObj.GetComponent<RectTransform>();
         btnRt.anchorMin = new Vector2(0.5f, 0.5f);
         btnRt.anchorMax = new Vector2(0.5f, 0.5f);
-        btnRt.sizeDelta = new Vector2(200f, 54f);
-        btnRt.anchoredPosition = new Vector2(0f, -75f);
+        btnRt.sizeDelta = new Vector2(210f, 54f);
+        btnRt.anchoredPosition = new Vector2(0f, -76f);
 
-        Text btnText = CreatePanelText("Text", btnObj.transform, uiFont, "Play Again", Vector2.zero, 24, Color.white);
+        Text btnText = CreatePanelText("Text", btnObj.transform, uiFont, "PLAY AGAIN", Vector2.zero, 22, Color.white);
         RectTransform btnTextRt = btnText.GetComponent<RectTransform>();
         btnTextRt.anchorMin = Vector2.zero;
         btnTextRt.anchorMax = Vector2.one;

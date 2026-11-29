@@ -60,6 +60,13 @@ public class FallingItem : MonoBehaviour
             }
         }
 
+        // Trigger squash / bounce on player catcher
+        var player = other.GetComponent<PlayerCatcher>();
+        if (player != null)
+        {
+            player.OnItemCaught(itemType == ItemType.Coin);
+        }
+
         Destroy(gameObject);
     }
 }

@@ -84,6 +84,8 @@ mono_crash.*
 *.unitypackage
 *.unitypackage.meta
 *.app
+Build/
+Stevedore.conf
 
 # Crashlytics generated file
 crashlytics-build.properties
